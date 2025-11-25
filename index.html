@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inorganic Pharm Chem: Intro & Atomic Structure</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Font 'Roboto Mono' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Lofi Theme & Animations */
+        :root {
+            --bg-dark: #1e1b2e; /* Dark purple/blue */
+            --bg-mid: #2a2a4a;   /* Slightly lighter purple */
+            --bg-light: #44446a; /* Accent purple */
+            --text-main: #e0e0ff; /* Soft lavender white */
+            --text-secondary: #a0a0c0; /* Muted purple-gray */
+            --accent-pink: #ff79c6;
+            --accent-purple: #bd93f9;
+            --accent-blue: #8be9fd;
+            --correct-green: #50fa7b;
+            --incorrect-red: #ff5555;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Lofi GIF Background - distinct from previous to denote new subject */
+            background-image: url('https://i.pinimg.com/originals/02/c3/9a/02c39a67447239745145eb54101d2d31.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Main content container with translucent background */
+        .main-container {
+            background-color: rgba(30, 27, 46, 0.95);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--accent-purple);
+            padding-bottom: 8px;
+        }
+
+        /* Collapsible Section Button */
+        .section-toggle {
+            background-color: var(--bg-mid);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            position: relative;
+            text-align: left;
+        }
+        .section-toggle:hover {
+            background-color: var(--bg-light);
+            color: var(--accent-pink);
+        }
+        .section-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.3s ease;
+            color: var(--accent-purple);
+        }
+        .section-toggle.open::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .section-content {
+            background-color: rgba(42, 42, 74, 0.7);
+            border: 1px solid var(--bg-light);
+            border-top: none;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            border-bottom: 2px dotted var(--accent-pink);
+            cursor: help;
+            color: var(--accent-pink);
+            font-weight: 500;
+        }
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-purple);
+            color: var(--bg-dark);
+            padding: 8px 12px;
+            border-radius: 6px;
+            width: 280px;
+            text-align: center;
+            font-size: 0.875rem;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .tooltip:hover::after {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Click to Reveal */
+        .reveal-text {
+            background-color: var(--bg-light);
+            color: var(--bg-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0 4px;
+            user-select: none;
+        }
+        .reveal-text:hover {
+            background-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+        .reveal-text.revealed {
+            background-color: transparent;
+            color: var(--accent-pink);
+            font-weight: 700;
+            cursor: default;
+        }
+
+        /* Simple CSS Flexbox Mind Map (Non-laggy) */
+        .mindmap-simple {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .mm-root {
+            background: var(--accent-purple);
+            color: var(--bg-dark);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--accent-purple);
+            z-index: 2;
+        }
+        .mm-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+        }
+        .mm-item {
+            background: var(--bg-mid);
+            border: 2px solid var(--accent-blue);
+            padding: 15px;
+            border-radius: 10px;
+            width: 200px;
+            text-align: center;
+            position: relative;
+        }
+        /* Simple connecting lines using pseudo-elements */
+        .mm-row::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: var(--accent-blue);
+            opacity: 0.5;
+        }
+        
+        /* Drag and Drop Sorter */
+        .sorter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .sorter-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            border: 2px dashed var(--bg-light);
+            min-height: 50px;
+        }
+        .sorter-item {
+            background-color: var(--accent-blue);
+            color: var(--bg-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: grab;
+            font-weight: 700;
+            user-select: none;
+        }
+        .sorter-item:active {
+            cursor: grabbing;
+            opacity: 0.7;
+        }
+        .sorter-dropzones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+        }
+        .sorter-zone {
+            flex: 1;
+            min-width: 200px;
+            min-height: 150px;
+            border: 3px dashed var(--bg-light);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+        .sorter-zone.drag-over {
+            border-style: solid;
+            transform: scale(1.03);
+            box-shadow: 0 0 15px var(--accent-purple);
+        }
+        .sorter-feedback {
+            font-size: 0.875rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: 700;
+            display: none;
+        }
+        .sorter-feedback.correct { color: var(--correct-green); display: block; }
+        .sorter-feedback.incorrect { color: var(--incorrect-red); display: block; }
+
+        /* Flashcard */
+        .flashcard-container { perspective: 1000px; margin-bottom: 1rem; }
+        .flashcard {
+            width: 100%; height: 250px; position: relative;
+            transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;
+        }
+        .flashcard.is-flipped { transform: rotateY(180deg); }
+        .flashcard-face {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; justify-content: center; align-items: center;
+            padding: 1.5rem; border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-align: center;
+        }
+        .flashcard-front { background-color: var(--bg-mid); border: 2px solid var(--accent-purple); }
+        .flashcard-back { background-color: var(--bg-light); border: 2px solid var(--accent-blue); transform: rotateY(180deg); }
+        .flashcard-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+        .flashcard-nav button {
+            background-color: var(--accent-purple); color: var(--bg-dark);
+            font-weight: 700; padding: 0.5rem 1rem; border-radius: 6px;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            background-color: var(--bg-mid);
+            border: 1px solid var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+        }
+        .quiz-option {
+            display: block; background-color: var(--bg-light);
+            padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;
+            cursor: pointer; transition: all 0.2s ease; border: 2px solid transparent;
+        }
+        .quiz-option:hover { background-color: #5a5a8a; }
+        .quiz-option input[type="radio"] { display: none; }
+        .quiz-option input[type="radio"]:checked + span { color: var(--accent-pink); font-weight: 700; }
+        .quiz-option.correct { border-color: var(--correct-green); background-color: rgba(80, 250, 123, 0.2); }
+        .quiz-option.incorrect { border-color: var(--incorrect-red); background-color: rgba(255, 85, 85, 0.2); }
+        
+        .feedback { margin-top: 0.75rem; padding: 0.75rem; border-radius: 6px; font-size: 0.875rem; }
+        .feedback.correct { background-color: rgba(80, 250, 123, 0.1); color: var(--correct-green); }
+        .feedback.incorrect { background-color: rgba(255, 85, 85, 0.1); color: var(--incorrect-red); }
+
+        #submit-quiz {
+            background-color: var(--accent-purple); color: var(--bg-dark);
+            font-weight: 700; padding: 0.75rem 1.5rem; border-radius: 8px;
+            transition: all 0.3s ease; font-size: 1.125rem;
+        }
+        #submit-quiz:hover { background-color: var(--accent-pink); box-shadow: 0 0 15px var(--accent-pink); }
+        
+        /* Tables */
+        .table-wrapper { overflow-x: auto; border: 1px solid var(--bg-light); border-radius: 8px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid var(--bg-light); padding: 0.75rem 1rem; text-align: left; }
+        th { background-color: var(--bg-mid); color: var(--accent-blue); }
+        td { color: var(--text-secondary); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="main-container max-w-5xl mx-auto rounded-lg shadow-2xl p-6 md:p-10">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl mb-4 text-shadow-lg">
+                Inorganic Pharmaceutical Chemistry
+            </h1>
+            <h2 class="text-xl md:text-2xl text-pink-400">Introduction & Atomic Structures</h2>
+            <p class="text-lg mt-2" style="color: var(--text-secondary);">Dr. Mohammed E. Draz</p>
+        </header>
+
+        <!-- Section 1: Intro & Metal-Based Drugs -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                1. Introduction & Metal-Based Drugs
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4 text-lg">
+                    <strong>Inorganic Pharmaceutical Chemistry</strong> is the branch of chemistry that studies metal ions and metal complexes and their clinical/medical applications.
+                </p>
+                
+                <h3 class="text-xl mb-3 mt-6">Key Metal-Based Drugs</h3>
+                
+                <div class="mindmap-simple">
+                    <div class="mm-root">Important Metals in Medicine</div>
+                    <div class="mm-row">
+                        <div class="mm-item">
+                            <h4 class="text-pink-300">Cisplatin (Pt)</h4>
+                            <p class="text-xs mt-2">Anticancer. Binds to DNA, causing crosslinks that stop cell division (Apoptosis).</p>
+                        </div>
+                        <div class="mm-item">
+                            <h4 class="text-blue-300">Silver (Ag)</h4>
+                            <p class="text-xs mt-2">Anti-infective. Example: Silver Sulfadiazine cream for burn wounds.</p>
+                        </div>
+                        <div class="mm-item">
+                            <h4 class="text-yellow-300">Gold (Au)</h4>
+                            <p class="text-xs mt-2">Anti-rheumatic. Example: Auranofin for Rheumatoid Arthritis.</p>
+                        </div>
+                        <div class="mm-item">
+                            <h4 class="text-red-300">Iron (Fe)</h4>
+                            <p class="text-xs mt-2">Essential. Hemoglobin component. Used to treat Iron-Deficiency Anemia.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Role of Metal Ions -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                2. Role of Metal Ions & Toxicity
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <h3 class="text-xl mb-3">Vital Functions</h3>
+                <ul class="list-disc list-inside space-y-2 mb-4" style="color: var(--text-secondary);">
+                    <li><strong>Oxygen Transport:</strong> Hemoglobin (contains <span class="tooltip" data-tooltip="Iron">Fe</span>).</li>
+                    <li><strong>Bone Formation:</strong> <span class="tooltip" data-tooltip="Calcium">Ca²⁺</span> is the main mineral in bones and teeth.</li>
+                    <li><strong>Enzyme Activity:</strong> Cu, Zn, and Mn act as <span class="tooltip" data-tooltip="Non-protein chemical compounds that assist enzymes.">cofactors</span>.</li>
+                </ul>
+
+                <h3 class="text-xl mb-3 mt-6">The Bertrand Diagram</h3>
+                <p class="mb-4">Metals can be both essential and toxic depending on concentration.</p>
+                <div class="bg-black bg-opacity-30 p-4 rounded-lg text-center">
+                    <p class="text-lg">Low Conc. ➝ <span class="text-yellow-400">Deficiency</span></p>
+                    <p class="text-lg">Optimum Conc. ➝ <span class="text-green-400">Beneficial/Healthy</span></p>
+                    <p class="text-lg">High Conc. ➝ <span class="text-red-400">Toxicity</span></p>
+                </div>
+                
+                <h3 class="text-xl mb-3 mt-6">Body's Protection Mechanisms</h3>
+                <ul class="list-disc list-inside space-y-2 mb-4" style="color: var(--text-secondary);">
+                    <li><strong>Proteins:</strong> Transport systems bind and carry metals safely.</li>
+                    <li><strong>Storage:</strong> Proteins like <span class="tooltip" data-tooltip="The primary iron-storage protein">Ferritin</span> keep extra amounts safe.</li>
+                    <li><strong>Excretion:</strong> Mechanisms to remove excess metals.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3: Atomic Structure -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                3. Atomic Structure Basics
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4">The atom is the basic unit of everything. It consists of two parts:</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 border border-purple-500 rounded-lg">
+                        <h4 class="text-lg text-center mb-2">The Nucleus (Central Core)</h4>
+                        <ul class="list-disc list-inside text-sm text-gray-300">
+                            <li>Positively charged.</li>
+                            <li>Contains most of the mass.</li>
+                            <li><strong>Protons:</strong> Positive charge.</li>
+                            <li><strong>Neutrons:</strong> Neutral (no charge).</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 border border-blue-500 rounded-lg">
+                        <h4 class="text-lg text-center mb-2">The Orbitals (Surrounding)</h4>
+                        <ul class="list-disc list-inside text-sm text-gray-300">
+                            <li><strong>Electrons:</strong> Negatively charged.</li>
+                            <li>Very light mass.</li>
+                            <li>Found in orbitals around the nucleus.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-gray-800 rounded-lg">
+                    <p><strong>Atomic Number (Z):</strong> Number of <span class="reveal-text" data-reveal="Protons">????</span>. (Determines element identity).</p>
+                    <p><strong>Atomic Mass (A):</strong> Protons + <span class="reveal-text" data-reveal="Neutrons">????</span>.</p>
+                    <p><em>Note: In a neutral atom, Protons = Electrons.</em></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Isotopes & Medicine -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                4. Isotopes & Medical Applications
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4">
+                    <strong>Isotopes:</strong> Atoms of the same element (same protons) with different numbers of <span class="text-pink-400">neutrons</span> (different mass).
+                </p>
+
+                <h3 class="text-xl mb-3 mt-6">Medical Uses</h3>
+                
+                <!-- Sorter for Isotopes -->
+                <div class="sorter-container mt-6">
+                    <p class="text-center text-secondary mb-2">Drag the isotope to its correct medical use:</p>
+                    <div id="sorter-items-pool" class="sorter-items">
+                        <div class="sorter-item" draggable="true" data-type="imaging">Carbon-11</div>
+                        <div class="sorter-item" draggable="true" data-type="therapy">Cobalt-60</div>
+                        <div class="sorter-item" draggable="true" data-type="imaging">Fluorine-18</div>
+                        <div class="sorter-item" draggable="true" data-type="therapy">Iodine-131</div>
+                    </div>
+
+                    <div class="sorter-dropzones w-full">
+                        <div class="sorter-zone" data-zone-type="imaging">
+                            <h4 class="text-blue-300 text-center">Medical Imaging (PET)</h4>
+                            <p class="text-xs text-center text-gray-400">Visualize metabolic processes</p>
+                            <div class="sorter-feedback"></div>
+                        </div>
+                        <div class="sorter-zone" data-zone-type="therapy">
+                            <h4 class="text-pink-300 text-center">Radiotherapy (Treatment)</h4>
+                            <p class="text-xs text-center text-gray-400">Target & destroy cells</p>
+                            <div class="sorter-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-sm text-gray-400">
+                    <ul class="list-disc list-inside">
+                        <li><strong>Iodine-131:</strong> Treats thyroid cancer/hyperthyroidism. Accumulates in thyroid.</li>
+                        <li><strong>Cobalt-60:</strong> Emits gamma rays for cancer treatment.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Electron Configuration -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                5. Electron Configuration
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4">Electrons are distributed in Energy Levels (Shells) and Sublevels.</p>
+                
+                <div class="table-wrapper mb-6">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shell (n)</th>
+                                <th>Name</th>
+                                <th>Sublevels</th>
+                                <th>Max Electrons</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>K</td><td>1s</td><td>2</td></tr>
+                            <tr><td>2</td><td>L</td><td>2s, 2p</td><td>8</td></tr>
+                            <tr><td>3</td><td>M</td><td>3s, 3p, 3d</td><td>18</td></tr>
+                            <tr><td>4</td><td>N</td><td>4s, 4p, 4d, 4f</td><td>32</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="text-xl mb-3">Sublevel Capacities</h3>
+                <ul class="list-none space-y-1 text-secondary">
+                    <li><strong>s:</strong> 1 orbital (2 electrons)</li>
+                    <li><strong>p:</strong> 3 orbitals (6 electrons)</li>
+                    <li><strong>d:</strong> 5 orbitals (10 electrons)</li>
+                    <li><strong>f:</strong> 7 orbitals (14 electrons)</li>
+                </ul>
+
+                <h3 class="text-xl mb-3 mt-6">Examples</h3>
+                <ul class="list-disc list-inside space-y-2 text-gray-300">
+                    <li><strong>Nitrogen (7e⁻):</strong> 1s² 2s² 2p³ (5 valence e⁻)</li>
+                    <li><strong>Oxygen (8e⁻):</strong> 1s² 2s² 2p⁴ (6 valence e⁻)</li>
+                    <li><strong>Phosphorous (15e⁻):</strong> 1s² 2s² 2p⁶ 3s² 3p³ (5 valence e⁻)</li>
+                    <li><strong>Calcium (20e⁻):</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² (2 valence e⁻)</li>
+                </ul>
+
+                <p class="mt-4 p-3 border-l-4 border-yellow-400 bg-gray-800">
+                    <strong>Valence Electrons:</strong> Electrons in the outermost shell. They determine chemical properties.
+                    <br><strong>Octet Rule:</strong> Atoms tend to gain/lose/share electrons to get 8 valence electrons (stable like Noble Gases).
+                </p>
+            </div>
+        </div>
+
+        <!-- Section 6: Periodic Table -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                6. The Periodic Table
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <ul class="list-disc list-inside space-y-2 mb-6 text-secondary">
+                    <li><strong>Groups:</strong> Columns (Vertical). Elements have similar properties.</li>
+                    <li><strong>Periods:</strong> Rows (Horizontal).</li>
+                    <li><strong>Metals:</strong> Left side.</li>
+                    <li><strong>Nonmetals:</strong> Right side (except H).</li>
+                    <li><strong>Metalloids:</strong> Border the stair-step line (e.g., Si, Ge).</li>
+                </ul>
+
+                <h3 class="text-xl mb-3">Important Groups</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-3 bg-red-900 rounded bg-opacity-40">
+                        <strong>Group 1A:</strong> Alkali Metals (Li, Na, K...)
+                    </div>
+                    <div class="p-3 bg-orange-900 rounded bg-opacity-40">
+                        <strong>Group 2A:</strong> Alkaline Earth Metals (Mg, Ca...)
+                    </div>
+                    <div class="p-3 bg-blue-900 rounded bg-opacity-40">
+                        <strong>Group 6A:</strong> Chalcogens (O, S...)
+                    </div>
+                    <div class="p-3 bg-green-900 rounded bg-opacity-40">
+                        <strong>Group 7A:</strong> Halogens (F, Cl, Br, I...)
+                    </div>
+                    <div class="p-3 bg-purple-900 rounded bg-opacity-40">
+                        <strong>Group 8A:</strong> Noble Gases (He, Ne, Ar...)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flashcards -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center">Flashcards: Key Concepts</h2>
+            <div class="max-w-2xl mx-auto">
+                <div class="flashcard-container">
+                    <div id="flashcard" class="flashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <span id="flashcard-front-text" class="text-xl md:text-2xl font-bold"></span>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <span id="flashcard-back-text" class="text-lg md:text-xl"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button id="prev-card">Previous</button>
+                    <span id="flashcard-counter">Card 1</span>
+                    <button id="next-card">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 50 Question Quiz -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center">Comprehensive 50-Question Quiz</h2>
+            <p class="text-center mb-6 text-secondary">Test your mastery of the lecture material.</p>
+            
+            <form id="quiz-form" class="space-y-6">
+                <!-- Questions will be injected here by JS -->
+            </form>
+
+            <div class="text-center mt-8">
+                <button type="submit" form="quiz-form" id="submit-quiz" class="w-full md:w-auto">Grade My Quiz!</button>
+            </div>
+
+            <div id="quiz-results" class="mt-8 p-6 rounded-lg hidden text-center border border-accent-purple">
+                <h3 id="quiz-score" class="text-3xl font-bold mb-4"></h3>
+                <p id="quiz-summary" class="text-lg text-secondary"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Collapsible Sections ---
+            const toggles = document.querySelectorAll('.section-toggle');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    toggle.classList.toggle('open');
+                    content.classList.toggle('hidden');
+                });
+            });
+
+            // --- Reveal Text ---
+            const revealSpans = document.querySelectorAll('.reveal-text');
+            revealSpans.forEach(span => {
+                span.addEventListener('click', () => {
+                    if (!span.classList.contains('revealed')) {
+                        span.textContent = span.getAttribute('data-reveal');
+                        span.classList.add('revealed');
+                    }
+                }, { once: true });
+            });
+
+            // --- Drag and Drop Sorter ---
+            const sorterItems = document.querySelectorAll('.sorter-item');
+            const dropZones = document.querySelectorAll('.sorter-zone');
+            let draggedItem = null;
+
+            sorterItems.forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    draggedItem = item;
+                    setTimeout(() => item.style.opacity = '0.5', 0);
+                });
+                item.addEventListener('dragend', () => {
+                    if (draggedItem) draggedItem.style.opacity = '1';
+                    draggedItem = null;
+                });
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    if (draggedItem) {
+                        const correctZoneType = draggedItem.getAttribute('data-type');
+                        const droppedZoneType = zone.getAttribute('data-zone-type');
+                        const feedbackEl = zone.querySelector('.sorter-feedback');
+
+                        if (correctZoneType === droppedZoneType) {
+                            zone.appendChild(draggedItem);
+                            draggedItem.setAttribute('draggable', 'false');
+                            draggedItem.style.cursor = 'not-allowed';
+                            feedbackEl.textContent = 'Correct!';
+                            feedbackEl.className = 'sorter-feedback correct';
+                        } else {
+                            feedbackEl.textContent = 'Wrong category!';
+                            feedbackEl.className = 'sorter-feedback incorrect';
+                        }
+                        setTimeout(() => {
+                            feedbackEl.textContent = '';
+                            feedbackEl.className = 'sorter-feedback';
+                        }, 2000);
+                    }
+                });
+            });
+
+            // --- Flashcard Data ---
+            const flashcardData = [
+                { q: "What is the mechanism of action of Cisplatin?", a: "It binds to DNA causing crosslinks that stop cell division (apoptosis)." },
+                { q: "What is Silver Sulfadiazine used for?", a: "Prevention of infection in burn wounds." },
+                { q: "Which metal is used to treat Rheumatoid Arthritis?", a: "Gold (e.g., Auranofin)." },
+                { q: "Which metal is essential for Oxygen transport?", a: "Iron (Fe) in Hemoglobin." },
+                { q: "What does the Bertrand Diagram illustrate?", a: "The relationship between metal concentration and physiological response (Deficiency vs Optimum vs Toxicity)." },
+                { q: "What is the Atomic Number (Z)?", a: "The number of protons in the nucleus." },
+                { q: "What is the Mass Number (A)?", a: "The sum of protons and neutrons." },
+                { q: "Define Isotopes.", a: "Atoms of the same element with different numbers of neutrons." },
+                { q: "What is Iodine-131 used for?", a: "Treating thyroid cancer and hyperthyroidism." },
+                { q: "How many electrons fit in the 2nd Energy Level (L)?", a: "8 electrons (2s² + 2p⁶)." },
+                { q: "How many orbitals are in a 'd' sublevel?", a: "5 orbitals (holding max 10 electrons)." },
+                { q: "What are Valence Electrons?", a: "Electrons in the outermost energy level." },
+                { q: "What are Group 1A elements called?", a: "Alkali Metals." },
+                { q: "What are Group 7A elements called?", a: "Halogens." },
+                { q: "Where are nonmetals located on the Periodic Table?", a: "On the right side (except Hydrogen)." }
+            ];
+
+            let currentCard = 0;
+            const flashcard = document.getElementById('flashcard');
+            const frontText = document.getElementById('flashcard-front-text');
+            const backText = document.getElementById('flashcard-back-text');
+            const prevBtn = document.getElementById('prev-card');
+            const nextBtn = document.getElementById('next-card');
+            const counter = document.getElementById('flashcard-counter');
+
+            function updateFlashcard() {
+                frontText.innerHTML = flashcardData[currentCard].q;
+                backText.innerHTML = flashcardData[currentCard].a;
+                flashcard.classList.remove('is-flipped');
+                counter.textContent = `Card ${currentCard + 1} / ${flashcardData.length}`;
+                prevBtn.disabled = currentCard === 0;
+                nextBtn.disabled = currentCard === flashcardData.length - 1;
+            }
+
+            flashcard.addEventListener('click', () => flashcard.classList.toggle('is-flipped'));
+            prevBtn.addEventListener('click', () => { if (currentCard > 0) { currentCard--; updateFlashcard(); } });
+            nextBtn.addEventListener('click', () => { if (currentCard < flashcardData.length - 1) { currentCard++; updateFlashcard(); } });
+            
+            updateFlashcard();
+
+            // --- 50 Question Quiz Data ---
+            const quizQuestions = [
+                // Metal Based Drugs (1-10)
+                { q: "What is Inorganic Pharmaceutical Chemistry?", options: ["Study of carbon compounds", "Study of metal ions/complexes and medical apps", "Study of plant-based drugs", "Study of industrial plastics"], correct: 1 },
+                { q: "Cisplatin is primarily used to treat what?", options: ["Infections", "Arthritis", "Cancer", "Anemia"], correct: 2 },
+                { q: "How does Cisplatin cause cell death?", options: ["Binds to ribosomes", "Crosslinks DNA preventing division", "Destroys cell membrane", "Blocks glucose uptake"], correct: 1 },
+                { q: "Silver sulfadiazine is typically used for:", options: ["Oral antibiotics", "Burn wound infections", "Eye drops", "Chemotherapy"], correct: 1 },
+                { q: "Auranofin is a drug containing which metal?", options: ["Silver", "Iron", "Gold", "Platinum"], correct: 2 },
+                { q: "Gold compounds are used to treat:", options: ["Rheumatoid Arthritis", "Malaria", "Hypertension", "Diabetes"], correct: 0 },
+                { q: "Which metal is a core component of Hemoglobin?", options: ["Zinc", "Copper", "Iron", "Magnesium"], correct: 2 },
+                { q: "Iron deficiency leads to which condition?", options: ["Anemia", "Leukemia", "Scurvy", "Rickets"], correct: 0 },
+                { q: "Which protein stores extra iron in the body?", options: ["Albumin", "Ferritin", "Keratin", "Insulin"], correct: 1 },
+                { q: "Which metal ion is crucial for bone formation?", options: ["Fe", "Ca²⁺", "Ag", "Au"], correct: 1 },
+                
+                // Roles & Bertrand (11-15)
+                { q: "According to the Bertrand Diagram, what happens at low metal concentration?", options: ["Toxicity", "Optimum response", "Deficiency", "Death from overload"], correct: 2 },
+                { q: "What happens at very high metal concentration?", options: ["Better health", "Toxicity/Death", "Deficiency", "No effect"], correct: 1 },
+                { q: "Which metals act as cofactors for enzymes?", options: ["Cu, Zn, Mn", "Au, Ag, Pt", "He, Ne, Ar", "U, Pu, Th"], correct: 0 },
+                { q: "Metals can be both essential and toxic depending on:", options: ["Color", "Concentration", "Smell", "Price"], correct: 1 },
+                { q: "What transports oxygen in the blood?", options: ["Myoglobin", "Hemoglobin", "Collagen", "Fibrin"], correct: 1 },
+
+                // Atomic Structure (16-25)
+                { q: "What are the two main parts of an atom?", options: ["Protons and Electrons", "Nucleus and Orbitals", "Neutrons and Nucleus", "Shells and Valiance"], correct: 1 },
+                { q: "Which particle has a positive charge?", options: ["Electron", "Neutron", "Proton", "Photon"], correct: 2 },
+                { q: "Where are electrons located?", options: ["Inside the nucleus", "Orbitals surrounding nucleus", "Attached to neutrons", "In the mitochondria"], correct: 1 },
+                { q: "What is the charge of a neutron?", options: ["Positive", "Negative", "Neutral", "Variable"], correct: 2 },
+                { q: "The atomic number is equal to the number of:", options: ["Neutrons", "Protons", "Electrons + Neutrons", "Isotopes"], correct: 1 },
+                { q: "The Mass Number is the sum of:", options: ["Protons + Electrons", "Protons + Neutrons", "Electrons + Neutrons", "All particles"], correct: 1 },
+                { q: "In a neutral atom, the number of protons equals:", options: ["Number of neutrons", "Number of electrons", "Atomic mass", "Zero"], correct: 1 },
+                { q: "The first letter of an atomic symbol must be:", options: ["Lowercase", "Uppercase", "A number", "Greek"], correct: 1 },
+                { q: "Where is most of the atom's mass located?", options: ["Electron cloud", "Nucleus", "Valence shell", "Evenly distributed"], correct: 1 },
+                { q: "What is the smallest unit of matter?", options: ["Molecule", "Cell", "Atom", "Compound"], correct: 2 },
+
+                // Isotopes (26-30)
+                { q: "Isotopes are atoms of the same element with different numbers of:", options: ["Protons", "Electrons", "Neutrons", "Shells"], correct: 2 },
+                { q: "Carbon-12 and Carbon-14 are examples of:", options: ["Isomers", "Isotopes", "Ions", "Compounds"], correct: 1 },
+                { q: "Which isotope is used in PET scans to visualize tumors?", options: ["Iron-59", "Fluorine-18", "Uranium-235", "Calcium-40"], correct: 1 },
+                { q: "Cobalt-60 emits what type of radiation for cancer treatment?", options: ["Alpha particles", "Beta waves", "Gamma rays", "Microwaves"], correct: 2 },
+                { q: "Iodine-131 accumulates in which gland?", options: ["Pituitary", "Thyroid", "Adrenal", "Pancreas"], correct: 1 },
+
+                // Electron Config (31-40)
+                { q: "How many electrons can the 's' sublevel hold?", options: ["2", "6", "10", "14"], correct: 0 },
+                { q: "How many electrons can the 'p' sublevel hold?", options: ["2", "6", "10", "14"], correct: 1 },
+                { q: "How many orbitals are in the 'f' sublevel?", options: ["1", "3", "5", "7"], correct: 3 },
+                { q: "What is the maximum electron capacity of the K shell (n=1)?", options: ["2", "8", "18", "32"], correct: 0 },
+                { q: "What is the max capacity of the M shell (n=3)?", options: ["2", "8", "18", "32"], correct: 2 },
+                { q: "Nitrogen (Atomic No. 7) has how many valence electrons?", options: ["2", "5", "7", "3"], correct: 1 },
+                { q: "Oxygen (Atomic No. 8) has the configuration:", options: ["1s² 2s²", "1s² 2s² 2p⁴", "1s² 2s² 2p⁶", "1s² 2p⁶"], correct: 1 },
+                { q: "Valence electrons are found in the:", options: ["Nucleus", "Innermost shell", "Outermost shell", "p orbitals only"], correct: 2 },
+                { q: "According to the Octet Rule, atoms seek to have how many valence electrons?", options: ["2", "4", "6", "8"], correct: 3 },
+                { q: "Which shell is filled first?", options: ["N", "M", "L", "K"], correct: 3 },
+
+                // Periodic Table (41-50)
+                { q: "Vertical columns in the Periodic Table are called:", options: ["Periods", "Groups", "Series", "Blocks"], correct: 1 },
+                { q: "Horizontal rows in the Periodic Table are called:", options: ["Periods", "Groups", "Families", "Grades"], correct: 0 },
+                { q: "Group 1A elements are known as:", options: ["Halogens", "Noble Gases", "Alkali Metals", "Alkaline Earth Metals"], correct: 2 },
+                { q: "Group 2A elements are known as:", options: ["Alkali Metals", "Alkaline Earth Metals", "Chalcogens", "Halogens"], correct: 1 },
+                { q: "Group 7A elements are known as:", options: ["Noble Gases", "Halogens", "Transition Metals", "Metalloids"], correct: 1 },
+                { q: "Group 8A elements are known as:", options: ["Halogens", "Noble Gases", "Rare Earths", "Actinides"], correct: 1 },
+                { q: "Group 6A elements are also called:", options: ["Nitrogens", "Chalcogens", "Carbons", "Borons"], correct: 1 },
+                { q: "Where are metals found on the Periodic Table?", options: ["Right side", "Left side", "Along the stair-step", "Bottom only"], correct: 1 },
+                { q: "Elements bordering the stair-step line are called:", options: ["Metals", "Nonmetals", "Metalloids", "Gases"], correct: 2 },
+                { q: "Elements in the same group generally have similar:", options: ["Atomic Mass", "Chemical Properties", "Number of Shells", "Number of Neutrons"], correct: 1 }
+            ];
+
+            // Render Quiz
+            const quizForm = document.getElementById('quiz-form');
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <p class="text-lg font-semibold mb-4">${index + 1}. ${q.q}</p>
+                    ${q.options.map((opt, i) => `
+                        <label class="quiz-option">
+                            <input type="radio" name="q${index}" value="${i}">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                    <div class="feedback hidden"></div>
+                `;
+                quizForm.appendChild(questionDiv);
+            });
+
+            // Grade Quiz
+            quizForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let score = 0;
+                
+                quizQuestions.forEach((q, index) => {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    const feedback = quizForm.children[index].querySelector('.feedback');
+                    const options = quizForm.children[index].querySelectorAll('.quiz-option');
+                    
+                    options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+                    
+                    if (selected) {
+                        if (parseInt(selected.value) === q.correct) {
+                            score++;
+                            selected.parentElement.classList.add('correct');
+                            feedback.textContent = "Correct!";
+                            feedback.className = "feedback correct";
+                        } else {
+                            selected.parentElement.classList.add('incorrect');
+                            options[q.correct].classList.add('correct');
+                            feedback.textContent = `Incorrect. Correct answer: ${q.options[q.correct]}`;
+                            feedback.className = "feedback incorrect";
+                        }
+                    } else {
+                         options[q.correct].classList.add('correct');
+                         feedback.textContent = `Missed. Correct answer: ${q.options[q.correct]}`;
+                         feedback.className = "feedback incorrect";
+                    }
+                    feedback.classList.remove('hidden');
+                });
+
+                const resultsDiv = document.getElementById('quiz-results');
+                document.getElementById('quiz-score').textContent = `You scored ${score} out of ${quizQuestions.length}`;
+                
+                let msg = "";
+                if(score === 50) msg = "Perfect Score! You are a master of Inorganic Chem! 🧪";
+                else if(score > 40) msg = "Excellent work! Almost perfect.";
+                else if(score > 30) msg = "Good job! Review the missed concepts.";
+                else msg = "Keep studying! You can do it.";
+                
+                document.getElementById('quiz-summary').textContent = msg;
+                resultsDiv.classList.remove('hidden');
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+
+        });
+    </script>
+</body>
+</html>
